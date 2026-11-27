@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b47">
+  <meta name="description" content="小微企业财税政策问答。按适用日期查找政策依据，浏览实务问题，或导出资格核对单。">
+  <title>财税问答助手</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至主内容</a>
+  <div class="shell">
+    <aside class="sidebar" aria-label="工作台导航">
+      <a class="brand" href="#chat" aria-label="财税问答助手，首页">
+        <span class="brand-icon" aria-hidden="true"><i></i></span>
+        <span class="brand-copy"><strong>财税问答助手</strong></span>
+      </a>
+      <div class="sidebar-main">
+        <button class="new-chat" id="new-chat" type="button"><span aria-hidden="true">＋</span> 新对话</button>
+        <nav class="navigation" aria-label="功能导航">
+          <a class="nav-link" data-view="chat" href="#chat" aria-current="page"><span class="icon icon-chat" aria-hidden="true"></span>政策问答</a>
+          <a class="nav-link" data-view="questions" href="#questions"><span class="icon icon-list" aria-hidden="true"></span>实务问题库</a>
+          <a class="nav-link" data-view="sources" href="#sources"><span class="icon icon-book" aria-hidden="true"></span>政策来源</a>
+          <a class="nav-link" data-view="tools" href="#tools"><span class="icon icon-table" aria-hidden="true"></span>工具箱</a>
+        </nav>
+      </div>
+      <div class="sidebar-foot">
+        <div class="coverage">
+          <div><strong>中国大陆 · 全国政策</strong><span id="corpus-count">载入知识库</span></div>
+        </div>
+        <a class="nav-link docs-link" href="./project.md" download="财税问答助手-项目文档.md" aria-label="下载项目文档"><span class="icon icon-doc" aria-hidden="true"></span><span class="docs-desktop">下载项目文档</span><span class="docs-mobile">项目文档</span></a>
+      </div>
+    </aside>
+
+    <header class="topbar">
+      <div class="breadcrumb"><span class="breadcrumb-root">工作台</span><span class="separator" aria-hidden="true">/</span><span id="view-title">政策问答</span></div>
+      <div class="date-tools">
+        <label class="date-label" for="query-date">适用日期</label>
+        <span class="date-field">
+          <input id="query-date" type="date" aria-describedby="date-hint" title="留空时从问题中识别日期，未指定则使用当天">
+          <span class="date-auto" id="date-auto" aria-hidden="true">自动识别</span>
+        </span>
+        <button class="clear-date" id="clear-date" type="button" aria-label="清除政策适用日期" title="恢复自动识别" hidden>×</button>
+        <span class="sr-only" id="date-hint">留空时优先从问题中识别日期，其次使用当天。</span>
+      </div>
+    </header>
+
+    <main class="workspace" id="main" tabindex="-1">
+      <section class="view chat-view" id="view-chat" aria-label="政策问答">
+        <div class="chat-scroll" id="chat-scroll">
+          <div class="chat-content">
+            <div id="welcome">
+              <header class="welcome-card">
+                <div class="welcome-text">
+                  <h1 id="chat-heading">财税政策问答</h1>
+                  <p>查询小微企业税收优惠。结合业务发生日期，核对适用条件与政策原文。</p>
+                  <a class="hero-link" href="#questions">浏览实务问题</a>
+                </div>
+                <div class="hero-art" aria-hidden="true">
+                  <div class="hero-grid"></div>
+                  <div class="hero-orbit"></div>
+                  <div class="sheet sheet-back"></div>
+                  <div class="sheet sheet-front">
+                    <span class="sheet-top"></span>
+                    <i></i><i></i><i></i>
+                    <span class="sheet-stamp"></span>
+                  </div>
+                  <span class="hero-mark hero-mark-top">+</span>
+                  <span class="hero-mark hero-mark-bottom">+</span>
+                </div>
+              </header>
+
+              <div class="examples" aria-labelledby="example-title">
+                <h2 id="example-title">从一个问题开始</h2>
+                <div class="example-grid">
+                  <button class="example" type="button" data-question="2026年小规模纳税人月销售额刚好10万元，要缴增值税吗？">
+                    <span class="example-meta"><span class="example-icon" aria-hidden="true">%</span> 增值税</span>
+                    <span class="example-title">2026 年，月销售额刚好 10 万元，要缴增值税吗？</span>
+                  </button>
+                  <button class="example" type="button" data-question="小型微利企业要满足哪些条件？">
+                    <span class="example-meta"><span class="example-icon square-icon" aria-hidden="true">□</span> 企业所得税</span>
+                    <span class="example-title">小型微利企业要满足哪些条件？</span>
+                  </button>
+                  <button class="example" type="button" data-question="研发费用能加计扣除多少？">
+                    <span class="example-meta"><span class="example-icon" aria-hidden="true">＋</span> 研发费用</span>
+                    <span class="example-title">研发费用能加计扣除多少？</span>
+                  </button>
+                  <button class="example" type="button" data-question="帮我生成小型微利企业资格核对单" data-mode="checklist">
+                    <span class="example-meta"><span class="example-icon" aria-hidden="true">✓</span> 资格核对</span>
+                    <span class="example-title">生成小型微利企业资格核对单</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="messages" id="messages" role="log" aria-label="对话" aria-live="polite" aria-relevant="additions"></div>
+          </div>
+        </div>
+
+        <div class="composer-area">
+          <form class="composer" id="composer">
+            <label class="sr-only" for="question">财税问题</label>
+            <textarea id="question" name="question" rows="2" maxlength="800" required placeholder="输入财税问题，例如：小型微利企业的所得税怎么算？"></textarea>
+            <div class="composer-controls">
+              <label class="topic-control"><span class="icon icon-filter" aria-hidden="true"></span><span class="sr-only">筛选政策领域</span>
+                <select id="topic" name="topic">
+                  <option value="">全部领域</option>
+                  <option value="vat">增值税</option>
+                  <option value="eit">企业所得税</option>
+                  <option value="pit">个人所得税</option>
+                  <option value="rd">研发费用</option>
+                  <option value="local">六税两费</option>
+                </select>
+              </label>
+              <button class="send" id="send" type="submit">发送问题</button>
+            </div>
+          </form>
+          <p class="composer-note">Enter 发送，Shift + Enter 换行<span>·</span>申报前请核对政策原文与适用条件</p>
+        </div>
+      </section>
+
+      <section class="view content-view" id="view-questions" aria-labelledby="bank-heading" hidden>
+        <div class="page-content bank-content">
+          <header class="page-heading">
+            <h1 id="bank-heading" tabindex="-1">实务问题库</h1>
+            <p>从报税、开票和核算场景找问题。选中一道题，可按该场景的所属日期发起查询。</p>
+          </header>
+          <div class="bank-filters">
+            <div class="filter-fields">
+              <label class="field" for="bank-query"><span>搜索问题</span><input id="bank-query" type="search" placeholder="例如：10万元、专票、季度平均"></label>
+              <label class="field status-field" for="bank-status"><span>覆盖状态</span>
+                <select id="bank-status">
+                  <option value="">全部状态</option>
+                  <option value="supported">有库内依据</option>
+                  <option value="clarify">需补充信息</option>
+                  <option value="out-of-scope">暂缺政策依据</option>
+                </select>
+              </label>
+            </div>
+            <div class="bank-topics" id="bank-topics" role="group" aria-label="按政策领域筛选"></div>
+          </div>
+          <div class="bank-meta">
+            <p id="bank-count" role="status"></p>
+            <p>覆盖状态基于条款检索，模型辅助回答尚未逐题验证。</p>
+          </div>
+          <div class="bank-list" id="bank-list"></div>
+          <button class="secondary-button bank-more" id="bank-more" type="button" hidden>显示更多问题</button>
+        </div>
+      </section>
+
+      <section class="view content-view" id="view-sources" aria-labelledby="source-heading" hidden>
+        <div class="page-content">
+          <header class="page-heading">
+            <h1 id="source-heading" tabindex="-1">政策来源</h1>
+            <p id="source-description">查看收录的官方文件及其可检索条款。</p>
+          </header>
+          <div class="source-search"><label class="field" for="source-query"><span>筛选文件</span><input id="source-query" type="search" placeholder="标题、文号、发布机构或条款名称"></label></div>
+          <div id="source-list" class="source-list" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="view content-view" id="view-tools" aria-labelledby="tool-heading" hidden>
+        <div class="page-content">
+          <header class="page-heading">
+            <h1 id="tool-heading" tabindex="-1">工具箱</h1>
+            <p>按适用日期查优惠参数，或导出小型微利企业资格核对单。</p>
+          </header>
+          <div class="tool-grid">
+            <button class="example tool-trigger" type="button" data-question="查询小微企业税收优惠参数表" data-mode="table">
+              <span class="example-meta"><span class="icon icon-table" aria-hidden="true"></span> 表格查询</span>
+              <span class="example-title">查询优惠参数</span>
+            </button>
+            <button class="example tool-trigger" type="button" data-question="帮我生成小型微利企业资格核对单" data-mode="checklist">
+              <span class="example-meta"><span class="icon icon-doc" aria-hidden="true"></span> JSON 表单</span>
+              <span class="example-title">生成资格核对单</span>
+            </button>
+          </div>
+          <div id="tool-result" class="tool-result" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

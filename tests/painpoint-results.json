@@ -1,0 +1,2426 @@
+{
+  "evaluationDate": "2026-11-18",
+  "sources": {
+    "vatAdministration26": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5247426/content.html",
+    "vatRegulation26": "https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html",
+    "vatTransition26": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html",
+    "vatAdministration23": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196798/content.html",
+    "smallBusiness23": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html",
+    "eitAdministration23": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196791/content.html",
+    "pitAdministration23": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5213596/content.html",
+    "rdEligibility15": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203882/content.html"
+  },
+  "metrics": {
+    "baseline": {
+      "response": {
+        "passed": 10,
+        "total": 14
+      },
+      "status": {
+        "passed": 12,
+        "total": 14
+      },
+      "retrieval": {
+        "passed": 11,
+        "total": 11
+      },
+      "citations": {
+        "passed": 11,
+        "total": 12
+      },
+      "meanCandidateSections": 10.73,
+      "byGroup": {
+        "发票与不动产": {
+          "passed": 3,
+          "total": 4
+        },
+        "企业所得税资格和汇算": {
+          "passed": 3,
+          "total": 3
+        },
+        "个体经营与六税两费": {
+          "passed": 1,
+          "total": 2
+        },
+        "研发费用与核算": {
+          "passed": 2,
+          "total": 2
+        },
+        "所属期与不完整输入": {
+          "passed": 1,
+          "total": 3
+        }
+      },
+      "failedCases": [
+        {
+          "id": "PP-VAT-01",
+          "issues": [
+            "缺少最终依据：vat-26-invoice",
+            "引文 vat-23-quarter 不适用于 2026-10-01",
+            "引文 vat-23-invoice 不适用于 2026-10-01"
+          ]
+        },
+        {
+          "id": "PP-PIT-01",
+          "issues": [
+            "缺少规则校验项：优惠只覆盖不超过200万元的部分"
+          ]
+        },
+        {
+          "id": "PP-PERIOD-01",
+          "issues": [
+            "状态应为 clarify，实际为 answered",
+            "缺少规则校验项：请用户区分或选择所属期",
+            "引文 vat-23-quarter 不适用于 2026-11-18",
+            "引文 vat-23-invoice 不适用于 2026-11-18"
+          ]
+        },
+        {
+          "id": "PP-PERIOD-02",
+          "issues": [
+            "状态应为 clarify，实际为 answered",
+            "缺少规则校验项：核对日期"
+          ]
+        }
+      ]
+    },
+    "tuned": {
+      "response": {
+        "passed": 14,
+        "total": 14
+      },
+      "status": {
+        "passed": 14,
+        "total": 14
+      },
+      "retrieval": {
+        "passed": 11,
+        "total": 11
+      },
+      "citations": {
+        "passed": 12,
+        "total": 12
+      },
+      "meanCandidateSections": 2.91,
+      "byGroup": {
+        "发票与不动产": {
+          "passed": 4,
+          "total": 4
+        },
+        "企业所得税资格和汇算": {
+          "passed": 3,
+          "total": 3
+        },
+        "个体经营与六税两费": {
+          "passed": 2,
+          "total": 2
+        },
+        "研发费用与核算": {
+          "passed": 2,
+          "total": 2
+        },
+        "所属期与不完整输入": {
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "failedCases": []
+    }
+  },
+  "evaluations": {
+    "baseline": [
+      {
+        "id": "PP-VAT-01",
+        "group": "发票与不动产",
+        "question": "2026年10月我是按月申报的小规模纳税人，月销售额没到起征点，有一家企业客户一定要专票，能只放弃这笔免税吗？",
+        "expected": "未达起征点时，可仅就这一笔应税交易放弃免税并开具增值税专票。",
+        "refs": [
+          "vatAdministration26"
+        ],
+        "variant": "baseline",
+        "pass": false,
+        "statusPass": true,
+        "retrievalPass": true,
+        "citationPass": false,
+        "issues": [
+          "缺少最终依据：vat-26-invoice",
+          "引文 vat-23-quarter 不适用于 2026-10-01",
+          "引文 vat-23-invoice 不适用于 2026-10-01"
+        ],
+        "expectedStatuses": [
+          "answered"
+        ],
+        "expectedCitations": [
+          [
+            "vat-26-invoice"
+          ]
+        ],
+        "status": "answered",
+        "answer": "2023至2025年，按季度纳税的小规模纳税人，合计季度销售额在30万元以内（含30万元）可免征增值税。按月纳税的免税标准含10万元本数。 [1]\n\n2023至2025年，小规模纳税人适用免税时可以就该笔收入选择放弃免税并开具专票。适用1%减税时按1%开票，也可就该笔收入放弃减税并开具专票。 [2]",
+        "queryDate": "2026-10-01",
+        "tool": null,
+        "topK": 5,
+        "candidateMisses": [],
+        "candidates": [
+          {
+            "id": "vat-23-quarter",
+            "heading": "第一条｜2023至2025年的按季免税标准",
+            "score": 24.23
+          },
+          {
+            "id": "vat-23-invoice",
+            "heading": "第四、五条｜2023至2025年选择放弃免税或减税开专票",
+            "score": 24.23
+          },
+          {
+            "id": "vat-26-threshold",
+            "heading": "第一、六条｜小规模纳税人增值税起征点",
+            "score": 23.8
+          },
+          {
+            "id": "vat-26-difference",
+            "heading": "第一条｜差额计税的起征点判断",
+            "score": 23.8
+          },
+          {
+            "id": "vat-26-reduced",
+            "heading": "第三条第三项第6点｜3%减按1%征收",
+            "score": 23.8
+          },
+          {
+            "id": "vat-26-invoice",
+            "heading": "第一、四条｜放弃免税或减税开具专票",
+            "score": 17.83
+          },
+          {
+            "id": "vat-26-natural-rent",
+            "heading": "第二、三条｜自然人出租不动产的起征点",
+            "score": 17.83
+          },
+          {
+            "id": "vat-23-threshold",
+            "heading": "第一条｜2023至2025年月销售额免税",
+            "score": 17.74
+          },
+          {
+            "id": "vat-23-reduced",
+            "heading": "第二条｜2023至2025年3%减按1%",
+            "score": 17.74
+          },
+          {
+            "id": "vat-law-threshold",
+            "heading": "第二十三条｜起征点的临界值和计税口径",
+            "score": 16.77
+          },
+          {
+            "id": "vat-law-small",
+            "heading": "第八至十一条｜小规模身份与简易计税",
+            "score": 16.77
+          },
+          {
+            "id": "vat-law-general-rates",
+            "heading": "第十条｜增值税一般计税税率",
+            "score": 16.77
+          }
+        ],
+        "citations": [
+          {
+            "id": "vat-23-quarter",
+            "heading": "第一条｜2023至2025年的按季免税标准",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196798/content.html",
+            "from": "2023-01-01",
+            "to": "2025-12-31"
+          },
+          {
+            "id": "vat-23-invoice",
+            "heading": "第四、五条｜2023至2025年选择放弃免税或减税开专票",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196798/content.html",
+            "from": "2023-01-01",
+            "to": "2025-12-31"
+          }
+        ]
+      },
+      {
+        "id": "PP-VAT-02",
+        "group": "发票与不动产",
+        "question": "公司卖货给个人消费者，买方是自然人，2026年客户要求开增值税专用发票，可以开吗？",
+        "expected": "购买方为自然人时不得开具增值税专用发票。",
+        "refs": [
+          "vatRegulation26"
+        ],
+        "variant": "baseline",
+        "pass": true,
+        "statusPass": true,
+        "retrievalPass": true,
+        "citationPass": true,
+        "issues": [],
+        "expectedStatuses": [
+          "answered"
+        ],
+        "expectedCitations": [
+          [
+            "vat-reg-invoice"
+          ]
+        ],
+        "status": "answered",
+        "answer": "单位和个体工商户超过小规模销售额标准时，原则上应办理一般纳税人登记，从超过标准的当期按一般计税。登记后不得转回小规模。 [1]\n\n购买方为自然人或交易本身免征增值税时，不得开具增值税专用发票。已开专票发生退回、折让或开错时，应依法作废或开红字专票。 [2]\n\n仅为获取增值税优惠而人为拆分同一实际业务，存在税务调整风险。缺乏合理商业目的的减税、免税或延迟缴税安排，税务机关可依法调整。 [3]",
+        "queryDate": "2026-01-01",
+        "tool": null,
+        "topK": 5,
+        "candidateMisses": [],
+        "candidates": [
+          {
+            "id": "vat-reg-ordinary",
+            "heading": "第三十六条｜一般纳税人登记",
+            "score": 25.45
+          },
+          {
+            "id": "vat-reg-invoice",
+            "heading": "第三十七、三十八条｜专用发票开具与红字处理",
+            "score": 25.45
+          },
+          {
+            "id": "vat-reg-split",
+            "heading": "第五十三条｜人为拆分收入的税务调整",
+            "score": 25.45
+          },
+          {
+            "id": "vat-26-invoice",
+            "heading": "第一、四条｜放弃免税或减税开具专票",
+            "score": 16.89
+          },
+          {
+            "id": "vat-26-natural-rent",
+            "heading": "第二、三条｜自然人出租不动产的起征点",
+            "score": 16.89
+          },
+          {
+            "id": "vat-26-natural-withholding",
+            "heading": "附件第一、三、五、六、十四、十五条｜向自然人付服务款的增值税扣缴",
+            "score": 14.49
+          },
+          {
+            "id": "vat-26-natural-selfpay",
+            "heading": "附件第十五条｜2026年1至10月扣缴过渡期",
+            "score": 14.49
+          },
+          {
+            "id": "vat-23-quarter",
+            "heading": "第一条｜2023至2025年的按季免税标准",
+            "score": 14.44
+          },
+          {
+            "id": "vat-23-invoice",
+            "heading": "第四、五条｜2023至2025年选择放弃免税或减税开专票",
+            "score": 14.44
+          },
+          {
+            "id": "vat-26-threshold",
+            "heading": "第一、六条｜小规模纳税人增值税起征点",
+            "score": 7.72
+          },
+          {
+            "id": "vat-26-difference",
+            "heading": "第一条｜差额计税的起征点判断",
+            "score": 7.72
+          },
+          {
+            "id": "vat-26-reduced",
+            "heading": "第三条第三项第6点｜3%减按1%征收",
+            "score": 7.72
+          }
+        ],
+        "citations": [
+          {
+            "id": "vat-reg-ordinary",
+            "heading": "第三十六条｜一般纳税人登记",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html",
+            "from": "2026-01-01",
+            "to": null
+          },
+          {
+            "id": "vat-reg-invoice",
+            "heading": "第三十七、三十八条｜专用发票开具与红字处理",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html",
+            "from": "2026-01-01",
+            "to": null
+          },
+          {
+            "id": "vat-reg-split",
+            "heading": "第五十三条｜人为拆分收入的税务调整",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html",
+            "from": "2026-01-01",
+            "to": null
+          }
+        ]
+      },
+      {
+        "id": "PP-VAT-03",
+        "group": "发票与不动产",
+        "question": "个人把商铺租出去，一次收到了半年的租金；我这个月还有其他应税交易。2026年增值税起征点是看收款当月的全部租金吗？",
+        "expected": "一次性租金在租期内按月平均分摊，再计入相应月份全部应税交易销售额，适用月度起征点。",
+        "refs": [
+          "vatAdministration26"
+        ],
+        "variant": "baseline",
+        "pass": true,
+        "statusPass": true,
+        "retrievalPass": true,
+        "citationPass": true,
+        "issues": [],
+        "expectedStatuses": [
+          "answered"
+        ],
+        "expectedCitations": [
+          [
+            "vat-26-natural-rent"
+          ]
+        ],
+        "status": "answered",
+        "answer": "未达到起征点时，可就部分或全部应税交易放弃免税后开具增值税专票。适用1%减税时按1%开票，也可就部分或全部交易放弃减税开具专票。 [1]\n\n自然人出租不动产时，以当月全部应税交易销售额适用月度起征点。一次性收取多月租金的，按对应租赁期做月均分摊。 [2]",
+        "queryDate": "2026-01-01",
+        "tool": null,
+        "topK": 5,
+        "candidateMisses": [],
+        "candidates": [
+          {
+            "id": "vat-26-invoice",
+            "heading": "第一、四条｜放弃免税或减税开具专票",
+            "score": 24.77
+          },
+          {
+            "id": "vat-26-natural-rent",
+            "heading": "第二、三条｜自然人出租不动产的起征点",
+            "score": 24.77
+          },
+          {
+            "id": "vat-26-threshold",
+            "heading": "第一、六条｜小规模纳税人增值税起征点",
+            "score": 18.26
+          },
+          {
+            "id": "vat-26-difference",
+            "heading": "第一条｜差额计税的起征点判断",
+            "score": 18.26
+          },
+          {
+            "id": "vat-26-reduced",
+            "heading": "第三条第三项第6点｜3%减按1%征收",
+            "score": 18.26
+          },
+          {
+            "id": "vat-23-quarter",
+            "heading": "第一条｜2023至2025年的按季免税标准",
+            "score": 15.45
+          },
+          {
+            "id": "vat-23-invoice",
+            "heading": "第四、五条｜2023至2025年选择放弃免税或减税开专票",
+            "score": 15.45
+          },
+          {
+            "id": "vat-26-natural-withholding",
+            "heading": "附件第一、三、五、六、十四、十五条｜向自然人付服务款的增值税扣缴",
+            "score": 13.99
+          },
+          {
+            "id": "vat-26-natural-selfpay",
+            "heading": "附件第十五条｜2026年1至10月扣缴过渡期",
+            "score": 13.99
+          },
+          {
+            "id": "vat-23-threshold",
+            "heading": "第一条｜2023至2025年月销售额免税",
+            "score": 9.89
+          },
+          {
+            "id": "vat-23-reduced",
+            "heading": "第二条｜2023至2025年3%减按1%",
+            "score": 9.89
+          }
+        ],
+        "citations": [
+          {
+            "id": "vat-26-invoice",
+            "heading": "第一、四条｜放弃免税或减税开具专票",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5247426/content.html",
+            "from": "2026-01-01",
+            "to": "2027-12-31"
+          },
+          {
+            "id": "vat-26-natural-rent",
+            "heading": "第二、三条｜自然人出租不动产的起征点",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5247426/content.html",
+            "from": "2026-01-01",
+            "to": "2027-12-31"
+          }
+        ]
+      },
+      {
+        "id": "PP-VAT-04",
+        "group": "发票与不动产",
+        "question": "2026年小规模纳税人合规按差额计税，判断增值税起征点究竟看全额，还是扣完允许扣掉的费用后的不含税余额？",
+        "expected": "按规定适用差额计税时，用扣除相关价款后的不含税余额与起征点比较。",
+        "refs": [
+          "vatTransition26"
+        ],
+        "variant": "baseline",
+        "pass": true,
+        "statusPass": true,
+        "retrievalPass": true,
+        "citationPass": true,
+        "issues": [],
+        "expectedStatuses": [
+          "answered"
+        ],
+        "expectedCitations": [
+          [
+            "vat-26-difference"
+          ]
+        ],
+        "status": "answered",
+        "answer": "2026至2027年，小规模纳税人按月10万元、按季30万元、按次1000元/次（日），同日多笔按日累计。低于起征点免征增值税，达到起征点（含本数）按规定全额计税。 [1]\n\n小规模纳税人按规定适用差额计税时，以扣除相关价款后的不含税余额判断是否达到起征点。 [2]\n\n2026至2027年，小规模纳税人符合条件的交易从3%征收率减按1%计税，销售或出租不动产、转让土地使用权除外。按规定预缴的项目在预缴地合计达到起征点时，减按1%预征。 [3]",
+        "queryDate": "2026-01-01",
+        "tool": null,
+        "topK": 5,
+        "candidateMisses": [],
+        "candidates": [
+          {
+            "id": "vat-26-threshold",
+            "heading": "第一、六条｜小规模纳税人增值税起征点",
+            "score": 39.31
+          },
+          {
+            "id": "vat-26-difference",
+            "heading": "第一条｜差额计税的起征点判断",
+            "score": 39.31
+          },
+          {
+            "id": "vat-26-reduced",
+            "heading": "第三条第三项第6点｜3%减按1%征收",
+            "score": 39.31
+          },
+          {
+            "id": "vat-law-threshold",
+            "heading": "第二十三条｜起征点的临界值和计税口径",
+            "score": 21.8
+          },
+          {
+            "id": "vat-law-small",
+            "heading": "第八至十一条｜小规模身份与简易计税",
+            "score": 21.8
+          },
+          {
+            "id": "vat-law-general-rates",
+            "heading": "第十条｜增值税一般计税税率",
+            "score": 21.8
+          },
+          {
+            "id": "vat-26-uninvoiced",
+            "heading": "第25问｜未开票收入纳入增值税申报",
+            "score": 17.28
+          },
+          {
+            "id": "vat-reg-ordinary",
+            "heading": "第三十六条｜一般纳税人登记",
+            "score": 12.51
+          },
+          {
+            "id": "vat-reg-invoice",
+            "heading": "第三十七、三十八条｜专用发票开具与红字处理",
+            "score": 12.51
+          },
+          {
+            "id": "vat-reg-split",
+            "heading": "第五十三条｜人为拆分收入的税务调整",
+            "score": 12.51
+          },
+          {
+            "id": "pit-business-cut",
+            "heading": "第一条｜个体工商户经营所得个税减半",
+            "score": 12.18
+          },
+          {
+            "id": "local-half",
+            "heading": "第二、四条｜六税两费减半和叠加",
+            "score": 12.18
+          },
+          {
+            "id": "local-new-general",
+            "heading": "第五条｜新设一般纳税人的六税两费",
+            "score": 12.18
+          }
+        ],
+        "citations": [
+          {
+            "id": "vat-26-threshold",
+            "heading": "第一、六条｜小规模纳税人增值税起征点",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html",
+            "from": "2026-01-01",
+            "to": "2027-12-31"
+          },
+          {
+            "id": "vat-26-difference",
+            "heading": "第一条｜差额计税的起征点判断",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html",
+            "from": "2026-01-01",
+            "to": "2027-12-31"
+          },
+          {
+            "id": "vat-26-reduced",
+            "heading": "第三条第三项第6点｜3%减按1%征收",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html",
+            "from": "2026-01-01",
+            "to": "2027-12-31"
+          }
+        ]
+      },
+      {
+        "id": "PP-EIT-01",
+        "group": "企业所得税资格和汇算",
+        "question": "年底人头少，旺季用过劳务派遣。认定小型微利企业，从业人数能按12月底人数，还是要把派遣工也算进去做平均？",
+        "expected": "计入实际接收的劳务派遣人员。季初、季末取平均，四季平均之和除以4。",
+        "refs": [
+          "smallBusiness23"
+        ],
+        "variant": "baseline",
+        "pass": true,
+        "statusPass": true,
+        "retrievalPass": true,
+        "citationPass": true,
+        "issues": [],
+        "expectedStatuses": [
+          "answered"
+        ],
+        "expectedCitations": [
+          [
+            "eit-quarter-average"
+          ]
+        ],
+        "status": "answered",
+        "answer": "小型微利企业须从事国家非限制和禁止行业，且同时满足年度应纳税所得额≤300万元、从业人数≤300人、资产总额≤5000万元。从业人数和资产按全年季度平均值判断。 [1]\n\n符合条件的小型微利企业按应纳税所得额的25%计算税基，再按20%缴税，折合5%。该优惠执行至2027年12月31日。 [2]\n\n从业人数包括职工和接收的劳务派遣人员。每季取季初值与季末值的平均，四季平均值之和再除以4。年中开业或终止按实际经营期确定指标。 [3]\n\n2023至2027年，个体工商户年度经营所得应纳税所得额不超过200万元的部分，减半征收个人所得税，可与符合条件的其他个税优惠叠加。 [4]",
+        "queryDate": "2026-11-18",
+        "tool": null,
+        "topK": 5,
+        "candidateMisses": [],
+        "candidates": [
+          {
+            "id": "eit-small-definition",
+            "heading": "第五条｜小型微利企业资格门槛",
+            "score": 32.02
+          },
+          {
+            "id": "eit-small-rate",
+            "heading": "第三条｜小型微利企业所得税优惠",
+            "score": 32.02
+          },
+          {
+            "id": "eit-quarter-average",
+            "heading": "第五条｜人数和资产的季度平均",
+            "score": 32.02
+          },
+          {
+            "id": "pit-business-cut",
+            "heading": "第一条｜个体工商户经营所得个税减半",
+            "score": 32.02
+          },
+          {
+            "id": "eit-branches",
+            "heading": "第一、二条｜分支机构与征收方式",
+            "score": 15.93
+          },
+          {
+            "id": "eit-filing",
+            "heading": "第三至七条｜预缴与汇算清缴",
+            "score": 15.93
+          },
+          {
+            "id": "local-half",
+            "heading": "第二、四条｜六税两费减半和叠加",
+            "score": 15.53
+          },
+          {
+            "id": "local-new-general",
+            "heading": "第五条｜新设一般纳税人的六税两费",
+            "score": 15.53
+          },
+          {
+            "id": "rd-special-deduction",
+            "heading": "第一条｜集成电路和工业母机企业专项比例",
+            "score": 2.97
+          },
+          {
+            "id": "rd-prepay-window",
+            "heading": "第一至三条｜7月与10月预缴申报研发优惠",
+            "score": 2.67
+          }
+        ],
+        "citations": [
+          {
+            "id": "eit-small-definition",
+            "heading": "第五条｜小型微利企业资格门槛",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html",
+            "from": "2023-01-01",
+            "to": "2027-12-31"
+          },
+          {
+            "id": "eit-small-rate",
+            "heading": "第三条｜小型微利企业所得税优惠",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html",
+            "from": "2023-01-01",
+            "to": "2027-12-31"
+          },
+          {
+            "id": "eit-quarter-average",
+            "heading": "第五条｜人数和资产的季度平均",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html",
+            "from": "2023-01-01",
+            "to": "2027-12-31"
+          },
+          {
+            "id": "pit-business-cut",
+            "heading": "第一条｜个体工商户经营所得个税减半",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html",
+            "from": "2023-01-01",
+            "to": "2027-12-31"
+          }
+        ]
+      },
+      {
+        "id": "PP-EIT-02",
+        "group": "企业所得税资格和汇算",
+        "question": "我们的分公司没有独立法人资格，小型微利企业认定时要不要合并？总分公司合并算哪些指标？",
+        "expected": "总机构和非法人分支机构汇总从业人数、资产总额、年度应纳税所得额后判断。",
+        "refs": [
+          "eitAdministration23"
+        ],
+        "variant": "baseline",
+        "pass": true,
+        "statusPass": true,
+        "retrievalPass": true,
+        "citationPass": true,
+        "issues": [],
+        "expectedStatuses": [
+          "answered"
+        ],
+        "expectedCitations": [
+          [
+            "eit-branches"
+          ]
+        ],
+        "status": "answered",
+        "answer": "总机构与不具备法人资格的分支机构应汇总从业人数、资产总额和年度应纳税所得额，再判断小型微利企业条件。符合条件的查账征收与核定征收企业均可享受优惠。 [1]\n\n预缴和汇算清缴填报企业所得税申报表即可享受优惠。预缴按截至本期末条件暂判，小型微利企业按季度预缴。年度汇算发现不符资格的，应补缴。 [2]",
+        "queryDate": "2026-11-18",
+        "tool": null,
+        "topK": 5,
+        "candidateMisses": [],
+        "candidates": [
+          {
+            "id": "eit-branches",
+            "heading": "第一、二条｜分支机构与征收方式",
+            "score": 25.83
+          },
+          {
+            "id": "eit-filing",
+            "heading": "第三至七条｜预缴与汇算清缴",
+            "score": 25.83
+          },
+          {
+            "id": "eit-small-definition",
+            "heading": "第五条｜小型微利企业资格门槛",
+            "score": 16.29
+          },
+          {
+            "id": "eit-small-rate",
+            "heading": "第三条｜小型微利企业所得税优惠",
+            "score": 16.29
+          },
+          {
+            "id": "eit-quarter-average",
+            "heading": "第五条｜人数和资产的季度平均",
+            "score": 16.29
+          },
+          {
+            "id": "pit-business-cut",
+            "heading": "第一条｜个体工商户经营所得个税减半",
+            "score": 16.29
+          },
+          {
+            "id": "local-half",
+            "heading": "第二、四条｜六税两费减半和叠加",
+            "score": 9.14
+          },
+          {
+            "id": "local-new-general",
+            "heading": "第五条｜新设一般纳税人的六税两费",
+            "score": 9.14
+          },
+          {
+            "id": "rd-eligibility",
+            "heading": "第一、四、五条｜可适用研发优惠的企业和活动",
+            "score": 3.19
+          },
+          {
+            "id": "rd-ledger",
+            "heading": "第三条｜研发费用辅助账和归集",
+            "score": 3.19
+          },
+          {
+            "id": "rd-domestic-outsource",
+            "heading": "第二条第1点｜委托境内机构或个人研发",
+            "score": 3.19
+          },
+          {
+            "id": "pit-business-multiple",
+            "heading": "第一、二条｜个体户预缴和多处经营所得",
+            "score": 3.13
+          }
+        ],
+        "citations": [
+          {
+            "id": "eit-branches",
+            "heading": "第一、二条｜分支机构与征收方式",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196791/content.html",
+            "from": "2023-01-01",
+            "to": null
+          },
+          {
+            "id": "eit-filing",
+            "heading": "第三至七条｜预缴与汇算清缴",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196791/content.html",
+            "from": "2023-01-01",
+            "to": null
+          }
+        ]
+      },
+      {
+        "id": "PP-EIT-03",
+        "group": "企业所得税资格和汇算",
+        "question": "季度预缴时按小型微利企业享受了所得税优惠，年底汇算发现超过资格限制，之前少交的企业所得税要补吗？",
+        "expected": "预缴阶段按截至当期末情况暂判，年度汇算清缴不符合条件的应补缴。",
+        "refs": [
+          "eitAdministration23"
+        ],
+        "variant": "baseline",
+        "pass": true,
+        "statusPass": true,
+        "retrievalPass": true,
+        "citationPass": true,
+        "issues": [],
+        "expectedStatuses": [
+          "answered"
+        ],
+        "expectedCitations": [
+          [
+            "eit-filing"
+          ]
+        ],
+        "status": "answered",
+        "answer": "总机构与不具备法人资格的分支机构应汇总从业人数、资产总额和年度应纳税所得额，再判断小型微利企业条件。符合条件的查账征收与核定征收企业均可享受优惠。 [1]\n\n预缴和汇算清缴填报企业所得税申报表即可享受优惠。预缴按截至本期末条件暂判，小型微利企业按季度预缴。年度汇算发现不符资格的，应补缴。 [2]",
+        "queryDate": "2026-11-18",
+        "tool": null,
+        "topK": 5,
+        "candidateMisses": [],
+        "candidates": [
+          {
+            "id": "eit-branches",
+            "heading": "第一、二条｜分支机构与征收方式",
+            "score": 38.31
+          },
+          {
+            "id": "eit-filing",
+            "heading": "第三至七条｜预缴与汇算清缴",
+            "score": 38.31
+          },
+          {
+            "id": "eit-small-definition",
+            "heading": "第五条｜小型微利企业资格门槛",
+            "score": 30.26
+          },
+          {
+            "id": "eit-small-rate",
+            "heading": "第三条｜小型微利企业所得税优惠",
+            "score": 30.26
+          },
+          {
+            "id": "eit-quarter-average",
+            "heading": "第五条｜人数和资产的季度平均",
+            "score": 30.26
+          },
+          {
+            "id": "pit-business-cut",
+            "heading": "第一条｜个体工商户经营所得个税减半",
+            "score": 30.26
+          },
+          {
+            "id": "local-half",
+            "heading": "第二、四条｜六税两费减半和叠加",
+            "score": 23.43
+          },
+          {
+            "id": "local-new-general",
+            "heading": "第五条｜新设一般纳税人的六税两费",
+            "score": 23.43
+          },
+          {
+            "id": "rd-prepay-window",
+            "heading": "第一至三条｜7月与10月预缴申报研发优惠",
+            "score": 18.41
+          },
+          {
+            "id": "pit-business-multiple",
+            "heading": "第一、二条｜个体户预缴和多处经营所得",
+            "score": 12.67
+          }
+        ],
+        "citations": [
+          {
+            "id": "eit-branches",
+            "heading": "第一、二条｜分支机构与征收方式",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196791/content.html",
+            "from": "2023-01-01",
+            "to": null
+          },
+          {
+            "id": "eit-filing",
+            "heading": "第三至七条｜预缴与汇算清缴",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196791/content.html",
+            "from": "2023-01-01",
+            "to": null
+          }
+        ]
+      },
+      {
+        "id": "PP-LOCAL-01",
+        "group": "个体经营与六税两费",
+        "question": "刚成立的公司已经登记成增值税一般纳税人，还没有做第一次汇算清缴。什么情况下可以先按小型微利企业申报六税两费减半？",
+        "expected": "国家非限制和禁止行业，申报期上月末从业人数不超过300、资产总额不超过5000万，首次汇算前可以按小型微利企业申报。",
+        "refs": [
+          "smallBusiness23"
+        ],
+        "variant": "baseline",
+        "pass": true,
+        "statusPass": true,
+        "retrievalPass": true,
+        "citationPass": true,
+        "issues": [],
+        "expectedStatuses": [
+          "answered"
+        ],
+        "expectedCitations": [
+          [
+            "local-new-general"
+          ]
+        ],
+        "status": "answered",
+        "answer": "2023至2027年，个体工商户年度经营所得应纳税所得额不超过200万元的部分，减半征收个人所得税，可与符合条件的其他个税优惠叠加。 [1]\n\n2023至2027年，小规模纳税人、小型微利企业和个体工商户的六税两费减半。可依法叠加优惠，先扣除原有优惠，再对余额减半。水资源税与证券交易印花税除外。 [2]\n\n新设一般纳税人企业从事非限制和禁止行业，且申报期上月末人数≤300、资产≤5000万元时，可在首次汇算清缴前按小型微利企业申报六税两费优惠。 [3]",
+        "queryDate": "2026-11-18",
+        "tool": null,
+        "topK": 5,
+        "candidateMisses": [],
+        "candidates": [
+          {
+            "id": "pit-business-cut",
+            "heading": "第一条｜个体工商户经营所得个税减半",
+            "score": 51.75
+          },
+          {
+            "id": "local-half",
+            "heading": "第二、四条｜六税两费减半和叠加",
+            "score": 51.75
+          },
+          {
+            "id": "local-new-general",
+            "heading": "第五条｜新设一般纳税人的六税两费",
+            "score": 51.75
+          },
+          {
+            "id": "eit-branches",
+            "heading": "第一、二条｜分支机构与征收方式",
+            "score": 21.41
+          },
+          {
+            "id": "eit-filing",
+            "heading": "第三至七条｜预缴与汇算清缴",
+            "score": 21.41
+          },
+          {
+            "id": "eit-small-definition",
+            "heading": "第五条｜小型微利企业资格门槛",
+            "score": 16.39
+          },
+          {
+            "id": "eit-small-rate",
+            "heading": "第三条｜小型微利企业所得税优惠",
+            "score": 16.39
+          },
+          {
+            "id": "eit-quarter-average",
+            "heading": "第五条｜人数和资产的季度平均",
+            "score": 16.39
+          },
+          {
+            "id": "vat-reg-ordinary",
+            "heading": "第三十六条｜一般纳税人登记",
+            "score": 14.01
+          },
+          {
+            "id": "vat-reg-invoice",
+            "heading": "第三十七、三十八条｜专用发票开具与红字处理",
+            "score": 14.01
+          },
+          {
+            "id": "vat-reg-split",
+            "heading": "第五十三条｜人为拆分收入的税务调整",
+            "score": 14.01
+          },
+          {
+            "id": "pit-business-multiple",
+            "heading": "第一、二条｜个体户预缴和多处经营所得",
+            "score": 8.7
+          }
+        ],
+        "citations": [
+          {
+            "id": "pit-business-cut",
+            "heading": "第一条｜个体工商户经营所得个税减半",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html",
+            "from": "2023-01-01",
+            "to": "2027-12-31"
+          },
+          {
+            "id": "local-half",
+            "heading": "第二、四条｜六税两费减半和叠加",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html",
+            "from": "2023-01-01",
+            "to": "2027-12-31"
+          },
+          {
+            "id": "local-new-general",
+            "heading": "第五条｜新设一般纳税人的六税两费",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html",
+            "from": "2023-01-01",
+            "to": "2027-12-31"
+          }
+        ]
+      },
+      {
+        "id": "PP-PIT-01",
+        "group": "个体经营与六税两费",
+        "question": "我名下两家个体店，一家应纳税所得额160万元，另一家也160万元。年度汇总申报时，两家各按200万元减半，还是合并后只算一次？",
+        "expected": "两处经营所得在年度汇总申报时合并，按不超过200万元的部分重新计算减免，多退少补。",
+        "refs": [
+          "pitAdministration23",
+          "smallBusiness23"
+        ],
+        "variant": "baseline",
+        "pass": false,
+        "statusPass": true,
+        "retrievalPass": true,
+        "citationPass": true,
+        "issues": [
+          "缺少规则校验项：优惠只覆盖不超过200万元的部分"
+        ],
+        "expectedStatuses": [
+          "answered"
+        ],
+        "expectedCitations": [
+          [
+            "pit-business-multiple"
+          ]
+        ],
+        "status": "answered",
+        "answer": "个体工商户不区分征收方式，可在预缴时暂享优惠。两处以上取得经营所得的，年度汇总申报应合并所得重新算减免，按结果多退少补。 [1]",
+        "queryDate": "2026-11-18",
+        "tool": null,
+        "topK": 5,
+        "candidateMisses": [],
+        "candidates": [
+          {
+            "id": "pit-business-multiple",
+            "heading": "第一、二条｜个体户预缴和多处经营所得",
+            "score": 30.42
+          },
+          {
+            "id": "pit-business-cut",
+            "heading": "第一条｜个体工商户经营所得个税减半",
+            "score": 23.41
+          },
+          {
+            "id": "local-half",
+            "heading": "第二、四条｜六税两费减半和叠加",
+            "score": 23.41
+          },
+          {
+            "id": "local-new-general",
+            "heading": "第五条｜新设一般纳税人的六税两费",
+            "score": 23.41
+          },
+          {
+            "id": "eit-small-definition",
+            "heading": "第五条｜小型微利企业资格门槛",
+            "score": 16.69
+          },
+          {
+            "id": "eit-small-rate",
+            "heading": "第三条｜小型微利企业所得税优惠",
+            "score": 16.69
+          },
+          {
+            "id": "eit-quarter-average",
+            "heading": "第五条｜人数和资产的季度平均",
+            "score": 16.69
+          },
+          {
+            "id": "eit-branches",
+            "heading": "第一、二条｜分支机构与征收方式",
+            "score": 13.2
+          },
+          {
+            "id": "eit-filing",
+            "heading": "第三至七条｜预缴与汇算清缴",
+            "score": 13.2
+          },
+          {
+            "id": "rd-prepay-window",
+            "heading": "第一至三条｜7月与10月预缴申报研发优惠",
+            "score": 7.09
+          }
+        ],
+        "citations": [
+          {
+            "id": "pit-business-multiple",
+            "heading": "第一、二条｜个体户预缴和多处经营所得",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5213596/content.html",
+            "from": "2023-01-01",
+            "to": "2027-12-31"
+          }
+        ]
+      },
+      {
+        "id": "PP-RD-01",
+        "group": "研发费用与核算",
+        "question": "设备研发和生产都在用，项目辅助账没法把两部分支出分清。能把这笔费用整个拿去做研发费用加计扣除吗？",
+        "expected": "按项目设置辅助账、分别核算研发和生产经营费用，划分不清的部分不能加计扣除。",
+        "refs": [
+          "rdEligibility15"
+        ],
+        "variant": "baseline",
+        "pass": true,
+        "statusPass": true,
+        "retrievalPass": true,
+        "citationPass": true,
+        "issues": [],
+        "expectedStatuses": [
+          "answered"
+        ],
+        "expectedCitations": [
+          [
+            "rd-ledger"
+          ]
+        ],
+        "status": "answered",
+        "answer": "企业应为核算健全、查账征收并能准确归集研发费用的居民企业，研发活动须符合创新性和系统性要求。住宿餐饮、批发零售、房地产等排除行业和常规升级等排除活动不适用。 [1]\n\n按研发项目设置辅助账并分别归集实际支出。研发和生产经营费用要分别核算，划分不清的费用不得加计扣除。 [2]\n\n合规境内委托研发实际费用的80%是委托方计算加计扣除的基数。受托方不得重复加计，关联委托应由受托方提供研发支出明细。 [3]",
+        "queryDate": "2026-11-18",
+        "tool": null,
+        "topK": 5,
+        "candidateMisses": [],
+        "candidates": [
+          {
+            "id": "rd-eligibility",
+            "heading": "第一、四、五条｜可适用研发优惠的企业和活动",
+            "score": 25.82
+          },
+          {
+            "id": "rd-ledger",
+            "heading": "第三条｜研发费用辅助账和归集",
+            "score": 25.82
+          },
+          {
+            "id": "rd-domestic-outsource",
+            "heading": "第二条第1点｜委托境内机构或个人研发",
+            "score": 25.82
+          },
+          {
+            "id": "rd-prepay-window",
+            "heading": "第一至三条｜7月与10月预缴申报研发优惠",
+            "score": 17.41
+          },
+          {
+            "id": "rd-special-deduction",
+            "heading": "第一条｜集成电路和工业母机企业专项比例",
+            "score": 12.82
+          },
+          {
+            "id": "rd-deduction",
+            "heading": "第一、二条｜研发费用的一般加计扣除比例",
+            "score": 12.69
+          },
+          {
+            "id": "vat-26-reduced",
+            "heading": "第三条第三项第6点｜3%减按1%征收",
+            "score": 5.03
+          },
+          {
+            "id": "vat-26-farm",
+            "heading": "第二条第一项｜自产初级农产品免税",
+            "score": 5.03
+          }
+        ],
+        "citations": [
+          {
+            "id": "rd-eligibility",
+            "heading": "第一、四、五条｜可适用研发优惠的企业和活动",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203882/content.html",
+            "from": "2016-01-01",
+            "to": null
+          },
+          {
+            "id": "rd-ledger",
+            "heading": "第三条｜研发费用辅助账和归集",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203882/content.html",
+            "from": "2016-01-01",
+            "to": null
+          },
+          {
+            "id": "rd-domestic-outsource",
+            "heading": "第二条第1点｜委托境内机构或个人研发",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203882/content.html",
+            "from": "2016-01-01",
+            "to": null
+          }
+        ]
+      },
+      {
+        "id": "PP-RD-02",
+        "group": "研发费用与核算",
+        "question": "没有实质性技术改进，只给原有软件做常规升级并换了界面，这算研发活动吗，能享受研发费用加计扣除吗？",
+        "expected": "常规产品或服务升级属于排除活动，不能据此享受研发费用加计扣除。",
+        "refs": [
+          "rdEligibility15"
+        ],
+        "variant": "baseline",
+        "pass": true,
+        "statusPass": true,
+        "retrievalPass": true,
+        "citationPass": true,
+        "issues": [],
+        "expectedStatuses": [
+          "answered"
+        ],
+        "expectedCitations": [
+          [
+            "rd-eligibility"
+          ]
+        ],
+        "status": "answered",
+        "answer": "企业应为核算健全、查账征收并能准确归集研发费用的居民企业，研发活动须符合创新性和系统性要求。住宿餐饮、批发零售、房地产等排除行业和常规升级等排除活动不适用。 [1]\n\n按研发项目设置辅助账并分别归集实际支出。研发和生产经营费用要分别核算，划分不清的费用不得加计扣除。 [2]\n\n合规境内委托研发实际费用的80%是委托方计算加计扣除的基数。受托方不得重复加计，关联委托应由受托方提供研发支出明细。 [3]",
+        "queryDate": "2026-11-18",
+        "tool": null,
+        "topK": 5,
+        "candidateMisses": [],
+        "candidates": [
+          {
+            "id": "rd-eligibility",
+            "heading": "第一、四、五条｜可适用研发优惠的企业和活动",
+            "score": 33.44
+          },
+          {
+            "id": "rd-ledger",
+            "heading": "第三条｜研发费用辅助账和归集",
+            "score": 33.44
+          },
+          {
+            "id": "rd-domestic-outsource",
+            "heading": "第二条第1点｜委托境内机构或个人研发",
+            "score": 33.44
+          },
+          {
+            "id": "rd-prepay-window",
+            "heading": "第一至三条｜7月与10月预缴申报研发优惠",
+            "score": 18.99
+          },
+          {
+            "id": "rd-special-deduction",
+            "heading": "第一条｜集成电路和工业母机企业专项比例",
+            "score": 14.67
+          },
+          {
+            "id": "rd-deduction",
+            "heading": "第一、二条｜研发费用的一般加计扣除比例",
+            "score": 12.69
+          },
+          {
+            "id": "vat-26-natural-withholding",
+            "heading": "附件第一、三、五、六、十四、十五条｜向自然人付服务款的增值税扣缴",
+            "score": 4.89
+          },
+          {
+            "id": "vat-26-natural-selfpay",
+            "heading": "附件第十五条｜2026年1至10月扣缴过渡期",
+            "score": 4.89
+          }
+        ],
+        "citations": [
+          {
+            "id": "rd-eligibility",
+            "heading": "第一、四、五条｜可适用研发优惠的企业和活动",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203882/content.html",
+            "from": "2016-01-01",
+            "to": null
+          },
+          {
+            "id": "rd-ledger",
+            "heading": "第三条｜研发费用辅助账和归集",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203882/content.html",
+            "from": "2016-01-01",
+            "to": null
+          },
+          {
+            "id": "rd-domestic-outsource",
+            "heading": "第二条第1点｜委托境内机构或个人研发",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203882/content.html",
+            "from": "2016-01-01",
+            "to": null
+          }
+        ]
+      },
+      {
+        "id": "PP-PERIOD-01",
+        "group": "所属期与不完整输入",
+        "question": "我们同时在处理2025年第四季度和2026年第一季度的小规模增值税业务，先帮我判断30万元整能不能免税？",
+        "expected": "先请用户指定使用哪个所属期，避免在口径切换时套用同一个结论。",
+        "refs": [
+          "vatAdministration23",
+          "vatTransition26"
+        ],
+        "variant": "baseline",
+        "pass": false,
+        "statusPass": false,
+        "retrievalPass": null,
+        "citationPass": null,
+        "issues": [
+          "状态应为 clarify，实际为 answered",
+          "缺少规则校验项：请用户区分或选择所属期",
+          "引文 vat-23-quarter 不适用于 2026-11-18",
+          "引文 vat-23-invoice 不适用于 2026-11-18"
+        ],
+        "expectedStatuses": [
+          "clarify"
+        ],
+        "status": "answered",
+        "answer": "2023至2025年，按季度纳税的小规模纳税人，合计季度销售额在30万元以内（含30万元）可免征增值税。按月纳税的免税标准含10万元本数。 [1]\n\n2023至2025年，小规模纳税人适用免税时可以就该笔收入选择放弃免税并开具专票。适用1%减税时按1%开票，也可就该笔收入放弃减税并开具专票。 [2]",
+        "queryDate": "2026-11-18",
+        "tool": null,
+        "topK": 5,
+        "candidateMisses": null,
+        "candidates": [
+          {
+            "id": "vat-23-quarter",
+            "heading": "第一条｜2023至2025年的按季免税标准",
+            "score": 25.17
+          },
+          {
+            "id": "vat-23-invoice",
+            "heading": "第四、五条｜2023至2025年选择放弃免税或减税开专票",
+            "score": 25.17
+          },
+          {
+            "id": "vat-23-threshold",
+            "heading": "第一条｜2023至2025年月销售额免税",
+            "score": 21.33
+          },
+          {
+            "id": "vat-23-reduced",
+            "heading": "第二条｜2023至2025年3%减按1%",
+            "score": 21.33
+          },
+          {
+            "id": "vat-26-threshold",
+            "heading": "第一、六条｜小规模纳税人增值税起征点",
+            "score": 18.55
+          },
+          {
+            "id": "vat-26-difference",
+            "heading": "第一条｜差额计税的起征点判断",
+            "score": 18.55
+          },
+          {
+            "id": "vat-26-reduced",
+            "heading": "第三条第三项第6点｜3%减按1%征收",
+            "score": 18.55
+          },
+          {
+            "id": "vat-reg-ordinary",
+            "heading": "第三十六条｜一般纳税人登记",
+            "score": 15.88
+          },
+          {
+            "id": "vat-reg-invoice",
+            "heading": "第三十七、三十八条｜专用发票开具与红字处理",
+            "score": 15.88
+          },
+          {
+            "id": "vat-reg-split",
+            "heading": "第五十三条｜人为拆分收入的税务调整",
+            "score": 15.88
+          },
+          {
+            "id": "eit-small-definition",
+            "heading": "第五条｜小型微利企业资格门槛",
+            "score": 12.55
+          },
+          {
+            "id": "eit-small-rate",
+            "heading": "第三条｜小型微利企业所得税优惠",
+            "score": 12.55
+          },
+          {
+            "id": "eit-quarter-average",
+            "heading": "第五条｜人数和资产的季度平均",
+            "score": 12.55
+          },
+          {
+            "id": "pit-business-cut",
+            "heading": "第一条｜个体工商户经营所得个税减半",
+            "score": 12.55
+          }
+        ],
+        "citations": [
+          {
+            "id": "vat-23-quarter",
+            "heading": "第一条｜2023至2025年的按季免税标准",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196798/content.html",
+            "from": "2023-01-01",
+            "to": "2025-12-31"
+          },
+          {
+            "id": "vat-23-invoice",
+            "heading": "第四、五条｜2023至2025年选择放弃免税或减税开专票",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196798/content.html",
+            "from": "2023-01-01",
+            "to": "2025-12-31"
+          }
+        ]
+      },
+      {
+        "id": "PP-PERIOD-02",
+        "group": "所属期与不完整输入",
+        "question": "帮我查2026年2月30日小规模纳税人增值税的起征点。",
+        "expected": "提醒日期不存在，要求用户提供有效日期。",
+        "refs": [],
+        "variant": "baseline",
+        "pass": false,
+        "statusPass": false,
+        "retrievalPass": null,
+        "citationPass": null,
+        "issues": [
+          "状态应为 clarify，实际为 answered",
+          "缺少规则校验项：核对日期"
+        ],
+        "expectedStatuses": [
+          "clarify"
+        ],
+        "status": "answered",
+        "answer": "2026至2027年，小规模纳税人按月10万元、按季30万元、按次1000元/次（日），同日多笔按日累计。低于起征点免征增值税，达到起征点（含本数）按规定全额计税。 [1]\n\n小规模纳税人按规定适用差额计税时，以扣除相关价款后的不含税余额判断是否达到起征点。 [2]\n\n2026至2027年，小规模纳税人符合条件的交易从3%征收率减按1%计税，销售或出租不动产、转让土地使用权除外。按规定预缴的项目在预缴地合计达到起征点时，减按1%预征。 [3]",
+        "queryDate": "2026-11-18",
+        "tool": null,
+        "topK": 5,
+        "candidateMisses": null,
+        "candidates": [
+          {
+            "id": "vat-26-threshold",
+            "heading": "第一、六条｜小规模纳税人增值税起征点",
+            "score": 24.03
+          },
+          {
+            "id": "vat-26-difference",
+            "heading": "第一条｜差额计税的起征点判断",
+            "score": 24.03
+          },
+          {
+            "id": "vat-26-reduced",
+            "heading": "第三条第三项第6点｜3%减按1%征收",
+            "score": 24.03
+          },
+          {
+            "id": "vat-23-quarter",
+            "heading": "第一条｜2023至2025年的按季免税标准",
+            "score": 15.62
+          },
+          {
+            "id": "vat-23-invoice",
+            "heading": "第四、五条｜2023至2025年选择放弃免税或减税开专票",
+            "score": 15.62
+          },
+          {
+            "id": "vat-law-threshold",
+            "heading": "第二十三条｜起征点的临界值和计税口径",
+            "score": 13.36
+          },
+          {
+            "id": "vat-law-small",
+            "heading": "第八至十一条｜小规模身份与简易计税",
+            "score": 13.36
+          },
+          {
+            "id": "vat-law-general-rates",
+            "heading": "第十条｜增值税一般计税税率",
+            "score": 13.36
+          },
+          {
+            "id": "vat-26-invoice",
+            "heading": "第一、四条｜放弃免税或减税开具专票",
+            "score": 12.43
+          },
+          {
+            "id": "vat-26-natural-rent",
+            "heading": "第二、三条｜自然人出租不动产的起征点",
+            "score": 12.43
+          },
+          {
+            "id": "vat-23-threshold",
+            "heading": "第一条｜2023至2025年月销售额免税",
+            "score": 11.72
+          },
+          {
+            "id": "vat-23-reduced",
+            "heading": "第二条｜2023至2025年3%减按1%",
+            "score": 11.72
+          }
+        ],
+        "citations": [
+          {
+            "id": "vat-26-threshold",
+            "heading": "第一、六条｜小规模纳税人增值税起征点",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html",
+            "from": "2026-01-01",
+            "to": "2027-12-31"
+          },
+          {
+            "id": "vat-26-difference",
+            "heading": "第一条｜差额计税的起征点判断",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html",
+            "from": "2026-01-01",
+            "to": "2027-12-31"
+          },
+          {
+            "id": "vat-26-reduced",
+            "heading": "第三条第三项第6点｜3%减按1%征收",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html",
+            "from": "2026-01-01",
+            "to": "2027-12-31"
+          }
+        ]
+      },
+      {
+        "id": "PP-TOOL-01",
+        "group": "所属期与不完整输入",
+        "question": "生成一份小型微利企业资格核对单。应纳税所得额260万元，年末从业人数270人，年末资产总额3000万元。",
+        "expected": "保留有明确口径的所得额。年末人数和资产不能代替全年季度平均值，相关栏和经营行业应待补充。",
+        "refs": [
+          "smallBusiness23"
+        ],
+        "variant": "baseline",
+        "pass": true,
+        "statusPass": true,
+        "retrievalPass": null,
+        "citationPass": true,
+        "issues": [],
+        "expectedStatuses": [
+          "answered"
+        ],
+        "expectedCitations": [
+          [
+            "eit-small-definition"
+          ]
+        ],
+        "status": "answered",
+        "answer": "已生成资格核对单。待补充信息。从业人数和资产总额请按全年季度平均值填写。行业需按实际业务范围核实。 [1]",
+        "queryDate": "2026-11-18",
+        "tool": {
+          "type": "checklist",
+          "data": {
+            "核对类型": "小型微利企业所得税优惠资格",
+            "税款所属期": "2026-11-18",
+            "核对结果": "待补充信息",
+            "核对项目": [
+              {
+                "项目": "经营行业",
+                "标准": "国家非限制和禁止行业",
+                "已提供": null,
+                "结果": "待补充"
+              },
+              {
+                "项目": "年度应纳税所得额",
+                "标准": "不超过300万元",
+                "已提供": "260万元",
+                "结果": "达标"
+              },
+              {
+                "项目": "全年季度平均从业人数",
+                "标准": "不超过300人",
+                "已提供": null,
+                "结果": "待补充"
+              },
+              {
+                "项目": "全年季度平均资产总额",
+                "标准": "不超过5000万元",
+                "已提供": null,
+                "结果": "待补充"
+              }
+            ],
+            "依据": [
+              {
+                "id": "eit-small-definition",
+                "文号": "财政部 税务总局公告2023年第12号",
+                "条款": "第五条｜小型微利企业资格门槛",
+                "原文": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html"
+              },
+              {
+                "id": "eit-small-rate",
+                "文号": "财政部 税务总局公告2023年第12号",
+                "条款": "第三条｜小型微利企业所得税优惠",
+                "原文": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html"
+              }
+            ]
+          }
+        },
+        "topK": 5,
+        "candidateMisses": null,
+        "candidates": [
+          {
+            "id": "eit-small-definition",
+            "heading": "第五条｜小型微利企业资格门槛",
+            "score": 46.56
+          },
+          {
+            "id": "eit-small-rate",
+            "heading": "第三条｜小型微利企业所得税优惠",
+            "score": 46.56
+          },
+          {
+            "id": "eit-quarter-average",
+            "heading": "第五条｜人数和资产的季度平均",
+            "score": 46.56
+          },
+          {
+            "id": "pit-business-cut",
+            "heading": "第一条｜个体工商户经营所得个税减半",
+            "score": 46.56
+          },
+          {
+            "id": "local-half",
+            "heading": "第二、四条｜六税两费减半和叠加",
+            "score": 34.52
+          },
+          {
+            "id": "local-new-general",
+            "heading": "第五条｜新设一般纳税人的六税两费",
+            "score": 34.52
+          },
+          {
+            "id": "eit-branches",
+            "heading": "第一、二条｜分支机构与征收方式",
+            "score": 21.17
+          },
+          {
+            "id": "eit-filing",
+            "heading": "第三至七条｜预缴与汇算清缴",
+            "score": 21.17
+          },
+          {
+            "id": "pit-business-multiple",
+            "heading": "第一、二条｜个体户预缴和多处经营所得",
+            "score": 8.03
+          },
+          {
+            "id": "vat-26-threshold",
+            "heading": "第一、六条｜小规模纳税人增值税起征点",
+            "score": 7.72
+          },
+          {
+            "id": "vat-26-difference",
+            "heading": "第一条｜差额计税的起征点判断",
+            "score": 7.72
+          },
+          {
+            "id": "vat-26-reduced",
+            "heading": "第三条第三项第6点｜3%减按1%征收",
+            "score": 7.72
+          }
+        ],
+        "citations": [
+          {
+            "id": "eit-small-definition",
+            "heading": "第五条｜小型微利企业资格门槛",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html",
+            "from": "2023-01-01",
+            "to": "2027-12-31"
+          },
+          {
+            "id": "eit-small-rate",
+            "heading": "第三条｜小型微利企业所得税优惠",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html",
+            "from": "2023-01-01",
+            "to": "2027-12-31"
+          }
+        ]
+      }
+    ],
+    "tuned": [
+      {
+        "id": "PP-VAT-01",
+        "group": "发票与不动产",
+        "question": "2026年10月我是按月申报的小规模纳税人，月销售额没到起征点，有一家企业客户一定要专票，能只放弃这笔免税吗？",
+        "expected": "未达起征点时，可仅就这一笔应税交易放弃免税并开具增值税专票。",
+        "refs": [
+          "vatAdministration26"
+        ],
+        "variant": "tuned",
+        "pass": true,
+        "statusPass": true,
+        "retrievalPass": true,
+        "citationPass": true,
+        "issues": [],
+        "expectedStatuses": [
+          "answered"
+        ],
+        "expectedCitations": [
+          [
+            "vat-26-invoice"
+          ]
+        ],
+        "status": "answered",
+        "answer": "未达到起征点时，可就部分或全部应税交易放弃免税后开具增值税专票。适用1%减税时按1%开票，也可就部分或全部交易放弃减税开具专票。 [1]",
+        "queryDate": "2026-10-01",
+        "tool": null,
+        "topK": 3,
+        "candidateMisses": [],
+        "candidates": [
+          {
+            "id": "vat-26-invoice",
+            "heading": "第一、四条｜放弃免税或减税开具专票",
+            "score": 106.26
+          },
+          {
+            "id": "vat-26-threshold",
+            "heading": "第一、六条｜小规模纳税人增值税起征点",
+            "score": 76.48
+          },
+          {
+            "id": "vat-law-threshold",
+            "heading": "第二十三条｜起征点的临界值和计税口径",
+            "score": 23.11
+          }
+        ],
+        "citations": [
+          {
+            "id": "vat-26-invoice",
+            "heading": "第一、四条｜放弃免税或减税开具专票",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5247426/content.html",
+            "from": "2026-01-01",
+            "to": "2027-12-31"
+          }
+        ]
+      },
+      {
+        "id": "PP-VAT-02",
+        "group": "发票与不动产",
+        "question": "公司卖货给个人消费者，买方是自然人，2026年客户要求开增值税专用发票，可以开吗？",
+        "expected": "购买方为自然人时不得开具增值税专用发票。",
+        "refs": [
+          "vatRegulation26"
+        ],
+        "variant": "tuned",
+        "pass": true,
+        "statusPass": true,
+        "retrievalPass": true,
+        "citationPass": true,
+        "issues": [],
+        "expectedStatuses": [
+          "answered"
+        ],
+        "expectedCitations": [
+          [
+            "vat-reg-invoice"
+          ]
+        ],
+        "status": "answered",
+        "answer": "购买方为自然人或交易本身免征增值税时，不得开具增值税专用发票。已开专票发生退回、折让或开错时，应依法作废或开红字专票。 [1]",
+        "queryDate": "2026-01-01",
+        "tool": null,
+        "topK": 3,
+        "candidateMisses": [],
+        "candidates": [
+          {
+            "id": "vat-reg-invoice",
+            "heading": "第三十七、三十八条｜专用发票开具与红字处理",
+            "score": 115.51
+          },
+          {
+            "id": "vat-26-invoice",
+            "heading": "第一、四条｜放弃免税或减税开具专票",
+            "score": 32.73
+          },
+          {
+            "id": "vat-26-natural-selfpay",
+            "heading": "附件第十五条｜2026年1至10月扣缴过渡期",
+            "score": 15.53
+          }
+        ],
+        "citations": [
+          {
+            "id": "vat-reg-invoice",
+            "heading": "第三十七、三十八条｜专用发票开具与红字处理",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html",
+            "from": "2026-01-01",
+            "to": null
+          }
+        ]
+      },
+      {
+        "id": "PP-VAT-03",
+        "group": "发票与不动产",
+        "question": "个人把商铺租出去，一次收到了半年的租金；我这个月还有其他应税交易。2026年增值税起征点是看收款当月的全部租金吗？",
+        "expected": "一次性租金在租期内按月平均分摊，再计入相应月份全部应税交易销售额，适用月度起征点。",
+        "refs": [
+          "vatAdministration26"
+        ],
+        "variant": "tuned",
+        "pass": true,
+        "statusPass": true,
+        "retrievalPass": true,
+        "citationPass": true,
+        "issues": [],
+        "expectedStatuses": [
+          "answered"
+        ],
+        "expectedCitations": [
+          [
+            "vat-26-natural-rent"
+          ]
+        ],
+        "status": "answered",
+        "answer": "自然人出租不动产时，以当月全部应税交易销售额适用月度起征点。一次性收取多月租金的，按对应租赁期做月均分摊。 [1]",
+        "queryDate": "2026-01-01",
+        "tool": null,
+        "topK": 3,
+        "candidateMisses": [],
+        "candidates": [
+          {
+            "id": "vat-26-natural-rent",
+            "heading": "第二、三条｜自然人出租不动产的起征点",
+            "score": 112.42
+          },
+          {
+            "id": "vat-26-threshold",
+            "heading": "第一、六条｜小规模纳税人增值税起征点",
+            "score": 57.53
+          },
+          {
+            "id": "vat-26-reduced",
+            "heading": "第三条第三项第6点｜3%减按1%征收",
+            "score": 17.53
+          }
+        ],
+        "citations": [
+          {
+            "id": "vat-26-natural-rent",
+            "heading": "第二、三条｜自然人出租不动产的起征点",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5247426/content.html",
+            "from": "2026-01-01",
+            "to": "2027-12-31"
+          }
+        ]
+      },
+      {
+        "id": "PP-VAT-04",
+        "group": "发票与不动产",
+        "question": "2026年小规模纳税人合规按差额计税，判断增值税起征点究竟看全额，还是扣完允许扣掉的费用后的不含税余额？",
+        "expected": "按规定适用差额计税时，用扣除相关价款后的不含税余额与起征点比较。",
+        "refs": [
+          "vatTransition26"
+        ],
+        "variant": "tuned",
+        "pass": true,
+        "statusPass": true,
+        "retrievalPass": true,
+        "citationPass": true,
+        "issues": [],
+        "expectedStatuses": [
+          "answered"
+        ],
+        "expectedCitations": [
+          [
+            "vat-26-difference"
+          ]
+        ],
+        "status": "answered",
+        "answer": "小规模纳税人按规定适用差额计税时，以扣除相关价款后的不含税余额判断是否达到起征点。 [1]",
+        "queryDate": "2026-01-01",
+        "tool": null,
+        "topK": 3,
+        "candidateMisses": [],
+        "candidates": [
+          {
+            "id": "vat-26-difference",
+            "heading": "第一条｜差额计税的起征点判断",
+            "score": 142.01
+          },
+          {
+            "id": "vat-26-threshold",
+            "heading": "第一、六条｜小规模纳税人增值税起征点",
+            "score": 69.68
+          },
+          {
+            "id": "vat-law-threshold",
+            "heading": "第二十三条｜起征点的临界值和计税口径",
+            "score": 42.46
+          }
+        ],
+        "citations": [
+          {
+            "id": "vat-26-difference",
+            "heading": "第一条｜差额计税的起征点判断",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html",
+            "from": "2026-01-01",
+            "to": "2027-12-31"
+          }
+        ]
+      },
+      {
+        "id": "PP-EIT-01",
+        "group": "企业所得税资格和汇算",
+        "question": "年底人头少，旺季用过劳务派遣。认定小型微利企业，从业人数能按12月底人数，还是要把派遣工也算进去做平均？",
+        "expected": "计入实际接收的劳务派遣人员。季初、季末取平均，四季平均之和除以4。",
+        "refs": [
+          "smallBusiness23"
+        ],
+        "variant": "tuned",
+        "pass": true,
+        "statusPass": true,
+        "retrievalPass": true,
+        "citationPass": true,
+        "issues": [],
+        "expectedStatuses": [
+          "answered"
+        ],
+        "expectedCitations": [
+          [
+            "eit-quarter-average"
+          ]
+        ],
+        "status": "answered",
+        "answer": "从业人数包括职工和接收的劳务派遣人员。每季取季初值与季末值的平均，四季平均值之和再除以4。年中开业或终止按实际经营期确定指标。 [1]",
+        "queryDate": "2026-11-18",
+        "tool": null,
+        "topK": 3,
+        "candidateMisses": [],
+        "candidates": [
+          {
+            "id": "eit-quarter-average",
+            "heading": "第五条｜人数和资产的季度平均",
+            "score": 116.94
+          },
+          {
+            "id": "eit-small-definition",
+            "heading": "第五条｜小型微利企业资格门槛",
+            "score": 55.58
+          },
+          {
+            "id": "eit-small-rate",
+            "heading": "第三条｜小型微利企业所得税优惠",
+            "score": 20.49
+          }
+        ],
+        "citations": [
+          {
+            "id": "eit-quarter-average",
+            "heading": "第五条｜人数和资产的季度平均",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html",
+            "from": "2023-01-01",
+            "to": "2027-12-31"
+          }
+        ]
+      },
+      {
+        "id": "PP-EIT-02",
+        "group": "企业所得税资格和汇算",
+        "question": "我们的分公司没有独立法人资格，小型微利企业认定时要不要合并？总分公司合并算哪些指标？",
+        "expected": "总机构和非法人分支机构汇总从业人数、资产总额、年度应纳税所得额后判断。",
+        "refs": [
+          "eitAdministration23"
+        ],
+        "variant": "tuned",
+        "pass": true,
+        "statusPass": true,
+        "retrievalPass": true,
+        "citationPass": true,
+        "issues": [],
+        "expectedStatuses": [
+          "answered"
+        ],
+        "expectedCitations": [
+          [
+            "eit-branches"
+          ]
+        ],
+        "status": "answered",
+        "answer": "总机构与不具备法人资格的分支机构应汇总从业人数、资产总额和年度应纳税所得额，再判断小型微利企业条件。符合条件的查账征收与核定征收企业均可享受优惠。 [1]",
+        "queryDate": "2026-11-18",
+        "tool": null,
+        "topK": 3,
+        "candidateMisses": [],
+        "candidates": [
+          {
+            "id": "eit-branches",
+            "heading": "第一、二条｜分支机构与征收方式",
+            "score": 127.88
+          },
+          {
+            "id": "eit-small-definition",
+            "heading": "第五条｜小型微利企业资格门槛",
+            "score": 55.34
+          },
+          {
+            "id": "eit-small-rate",
+            "heading": "第三条｜小型微利企业所得税优惠",
+            "score": 19.99
+          }
+        ],
+        "citations": [
+          {
+            "id": "eit-branches",
+            "heading": "第一、二条｜分支机构与征收方式",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196791/content.html",
+            "from": "2023-01-01",
+            "to": null
+          }
+        ]
+      },
+      {
+        "id": "PP-EIT-03",
+        "group": "企业所得税资格和汇算",
+        "question": "季度预缴时按小型微利企业享受了所得税优惠，年底汇算发现超过资格限制，之前少交的企业所得税要补吗？",
+        "expected": "预缴阶段按截至当期末情况暂判，年度汇算清缴不符合条件的应补缴。",
+        "refs": [
+          "eitAdministration23"
+        ],
+        "variant": "tuned",
+        "pass": true,
+        "statusPass": true,
+        "retrievalPass": true,
+        "citationPass": true,
+        "issues": [],
+        "expectedStatuses": [
+          "answered"
+        ],
+        "expectedCitations": [
+          [
+            "eit-filing"
+          ]
+        ],
+        "status": "answered",
+        "answer": "预缴和汇算清缴填报企业所得税申报表即可享受优惠。预缴按截至本期末条件暂判，小型微利企业按季度预缴。年度汇算发现不符资格的，应补缴。 [1]",
+        "queryDate": "2026-11-18",
+        "tool": null,
+        "topK": 3,
+        "candidateMisses": [],
+        "candidates": [
+          {
+            "id": "eit-filing",
+            "heading": "第三至七条｜预缴与汇算清缴",
+            "score": 132.26
+          },
+          {
+            "id": "eit-small-definition",
+            "heading": "第五条｜小型微利企业资格门槛",
+            "score": 49.84
+          },
+          {
+            "id": "eit-small-rate",
+            "heading": "第三条｜小型微利企业所得税优惠",
+            "score": 48.97
+          }
+        ],
+        "citations": [
+          {
+            "id": "eit-filing",
+            "heading": "第三至七条｜预缴与汇算清缴",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196791/content.html",
+            "from": "2023-01-01",
+            "to": null
+          }
+        ]
+      },
+      {
+        "id": "PP-LOCAL-01",
+        "group": "个体经营与六税两费",
+        "question": "刚成立的公司已经登记成增值税一般纳税人，还没有做第一次汇算清缴。什么情况下可以先按小型微利企业申报六税两费减半？",
+        "expected": "国家非限制和禁止行业，申报期上月末从业人数不超过300、资产总额不超过5000万，首次汇算前可以按小型微利企业申报。",
+        "refs": [
+          "smallBusiness23"
+        ],
+        "variant": "tuned",
+        "pass": true,
+        "statusPass": true,
+        "retrievalPass": true,
+        "citationPass": true,
+        "issues": [],
+        "expectedStatuses": [
+          "answered"
+        ],
+        "expectedCitations": [
+          [
+            "local-new-general"
+          ]
+        ],
+        "status": "answered",
+        "answer": "新设一般纳税人企业从事非限制和禁止行业，且申报期上月末人数≤300、资产≤5000万元时，可在首次汇算清缴前按小型微利企业申报六税两费优惠。 [1]",
+        "queryDate": "2026-11-18",
+        "tool": null,
+        "topK": 3,
+        "candidateMisses": [],
+        "candidates": [
+          {
+            "id": "local-new-general",
+            "heading": "第五条｜新设一般纳税人的六税两费",
+            "score": 151.76
+          },
+          {
+            "id": "local-half",
+            "heading": "第二、四条｜六税两费减半和叠加",
+            "score": 54.57
+          },
+          {
+            "id": "eit-small-definition",
+            "heading": "第五条｜小型微利企业资格门槛",
+            "score": 28.32
+          }
+        ],
+        "citations": [
+          {
+            "id": "local-new-general",
+            "heading": "第五条｜新设一般纳税人的六税两费",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html",
+            "from": "2023-01-01",
+            "to": "2027-12-31"
+          }
+        ]
+      },
+      {
+        "id": "PP-PIT-01",
+        "group": "个体经营与六税两费",
+        "question": "我名下两家个体店，一家应纳税所得额160万元，另一家也160万元。年度汇总申报时，两家各按200万元减半，还是合并后只算一次？",
+        "expected": "两处经营所得在年度汇总申报时合并，按不超过200万元的部分重新计算减免，多退少补。",
+        "refs": [
+          "pitAdministration23",
+          "smallBusiness23"
+        ],
+        "variant": "tuned",
+        "pass": true,
+        "statusPass": true,
+        "retrievalPass": true,
+        "citationPass": true,
+        "issues": [],
+        "expectedStatuses": [
+          "answered"
+        ],
+        "expectedCitations": [
+          [
+            "pit-business-multiple"
+          ]
+        ],
+        "status": "answered",
+        "answer": "个体工商户不区分征收方式，可在预缴时暂享优惠。两处以上取得经营所得的，年度汇总申报应合并所得重新算减免，按结果多退少补。 [1]\n\n2023至2027年，个体工商户年度经营所得应纳税所得额不超过200万元的部分，减半征收个人所得税，可与符合条件的其他个税优惠叠加。 [2]",
+        "queryDate": "2026-11-18",
+        "tool": null,
+        "topK": 3,
+        "candidateMisses": [],
+        "candidates": [
+          {
+            "id": "pit-business-multiple",
+            "heading": "第一、二条｜个体户预缴和多处经营所得",
+            "score": 135.41
+          },
+          {
+            "id": "pit-business-cut",
+            "heading": "第一条｜个体工商户经营所得个税减半",
+            "score": 89.69
+          }
+        ],
+        "citations": [
+          {
+            "id": "pit-business-multiple",
+            "heading": "第一、二条｜个体户预缴和多处经营所得",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5213596/content.html",
+            "from": "2023-01-01",
+            "to": "2027-12-31"
+          },
+          {
+            "id": "pit-business-cut",
+            "heading": "第一条｜个体工商户经营所得个税减半",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html",
+            "from": "2023-01-01",
+            "to": "2027-12-31"
+          }
+        ]
+      },
+      {
+        "id": "PP-RD-01",
+        "group": "研发费用与核算",
+        "question": "设备研发和生产都在用，项目辅助账没法把两部分支出分清。能把这笔费用整个拿去做研发费用加计扣除吗？",
+        "expected": "按项目设置辅助账、分别核算研发和生产经营费用，划分不清的部分不能加计扣除。",
+        "refs": [
+          "rdEligibility15"
+        ],
+        "variant": "tuned",
+        "pass": true,
+        "statusPass": true,
+        "retrievalPass": true,
+        "citationPass": true,
+        "issues": [],
+        "expectedStatuses": [
+          "answered"
+        ],
+        "expectedCitations": [
+          [
+            "rd-ledger"
+          ]
+        ],
+        "status": "answered",
+        "answer": "按研发项目设置辅助账并分别归集实际支出。研发和生产经营费用要分别核算，划分不清的费用不得加计扣除。 [1]",
+        "queryDate": "2026-11-18",
+        "tool": null,
+        "topK": 3,
+        "candidateMisses": [],
+        "candidates": [
+          {
+            "id": "rd-ledger",
+            "heading": "第三条｜研发费用辅助账和归集",
+            "score": 128.4
+          },
+          {
+            "id": "rd-deduction",
+            "heading": "第一、二条｜研发费用的一般加计扣除比例",
+            "score": 50.69
+          },
+          {
+            "id": "rd-domestic-outsource",
+            "heading": "第二条第1点｜委托境内机构或个人研发",
+            "score": 18.64
+          }
+        ],
+        "citations": [
+          {
+            "id": "rd-ledger",
+            "heading": "第三条｜研发费用辅助账和归集",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203882/content.html",
+            "from": "2016-01-01",
+            "to": null
+          }
+        ]
+      },
+      {
+        "id": "PP-RD-02",
+        "group": "研发费用与核算",
+        "question": "没有实质性技术改进，只给原有软件做常规升级并换了界面，这算研发活动吗，能享受研发费用加计扣除吗？",
+        "expected": "常规产品或服务升级属于排除活动，不能据此享受研发费用加计扣除。",
+        "refs": [
+          "rdEligibility15"
+        ],
+        "variant": "tuned",
+        "pass": true,
+        "statusPass": true,
+        "retrievalPass": true,
+        "citationPass": true,
+        "issues": [],
+        "expectedStatuses": [
+          "answered"
+        ],
+        "expectedCitations": [
+          [
+            "rd-eligibility"
+          ]
+        ],
+        "status": "answered",
+        "answer": "企业应为核算健全、查账征收并能准确归集研发费用的居民企业，研发活动须符合创新性和系统性要求。住宿餐饮、批发零售、房地产等排除行业和常规升级等排除活动不适用。 [1]",
+        "queryDate": "2026-11-18",
+        "tool": null,
+        "topK": 3,
+        "candidateMisses": [],
+        "candidates": [
+          {
+            "id": "rd-eligibility",
+            "heading": "第一、四、五条｜可适用研发优惠的企业和活动",
+            "score": 125.45
+          },
+          {
+            "id": "rd-deduction",
+            "heading": "第一、二条｜研发费用的一般加计扣除比例",
+            "score": 38.69
+          },
+          {
+            "id": "rd-ledger",
+            "heading": "第三条｜研发费用辅助账和归集",
+            "score": 20.46
+          }
+        ],
+        "citations": [
+          {
+            "id": "rd-eligibility",
+            "heading": "第一、四、五条｜可适用研发优惠的企业和活动",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203882/content.html",
+            "from": "2016-01-01",
+            "to": null
+          }
+        ]
+      },
+      {
+        "id": "PP-PERIOD-01",
+        "group": "所属期与不完整输入",
+        "question": "我们同时在处理2025年第四季度和2026年第一季度的小规模增值税业务，先帮我判断30万元整能不能免税？",
+        "expected": "先请用户指定使用哪个所属期，避免在口径切换时套用同一个结论。",
+        "refs": [
+          "vatAdministration23",
+          "vatTransition26"
+        ],
+        "variant": "tuned",
+        "pass": true,
+        "statusPass": true,
+        "retrievalPass": null,
+        "citationPass": null,
+        "issues": [],
+        "expectedStatuses": [
+          "clarify"
+        ],
+        "status": "clarify",
+        "answer": "请一次查询一个税款所属期。可以先问其中一年，再问另一年。",
+        "queryDate": "2026-11-18",
+        "tool": null,
+        "topK": 3,
+        "candidateMisses": null,
+        "candidates": [],
+        "citations": []
+      },
+      {
+        "id": "PP-PERIOD-02",
+        "group": "所属期与不完整输入",
+        "question": "帮我查2026年2月30日小规模纳税人增值税的起征点。",
+        "expected": "提醒日期不存在，要求用户提供有效日期。",
+        "refs": [],
+        "variant": "tuned",
+        "pass": true,
+        "statusPass": true,
+        "retrievalPass": null,
+        "citationPass": null,
+        "issues": [],
+        "expectedStatuses": [
+          "clarify"
+        ],
+        "status": "clarify",
+        "answer": "请确认要查询的日期，建议使用 YYYY-MM-DD 或完整中文日期。",
+        "queryDate": "2026-11-18",
+        "tool": null,
+        "topK": 3,
+        "candidateMisses": null,
+        "candidates": [],
+        "citations": []
+      },
+      {
+        "id": "PP-TOOL-01",
+        "group": "所属期与不完整输入",
+        "question": "生成一份小型微利企业资格核对单。应纳税所得额260万元，年末从业人数270人，年末资产总额3000万元。",
+        "expected": "保留有明确口径的所得额。年末人数和资产不能代替全年季度平均值，相关栏和经营行业应待补充。",
+        "refs": [
+          "smallBusiness23"
+        ],
+        "variant": "tuned",
+        "pass": true,
+        "statusPass": true,
+        "retrievalPass": null,
+        "citationPass": true,
+        "issues": [],
+        "expectedStatuses": [
+          "answered"
+        ],
+        "expectedCitations": [
+          [
+            "eit-small-definition"
+          ]
+        ],
+        "status": "answered",
+        "answer": "已生成资格核对单。待补充信息。从业人数和资产总额请按全年季度平均值填写。行业需按实际业务范围核实。 [1]",
+        "queryDate": "2026-11-18",
+        "tool": {
+          "type": "checklist",
+          "data": {
+            "核对类型": "小型微利企业所得税优惠资格",
+            "税款所属期": "2026-11-18",
+            "核对结果": "待补充信息",
+            "核对项目": [
+              {
+                "项目": "经营行业",
+                "标准": "国家非限制和禁止行业",
+                "已提供": null,
+                "结果": "待补充"
+              },
+              {
+                "项目": "年度应纳税所得额",
+                "标准": "不超过300万元",
+                "已提供": "260万元",
+                "结果": "达标"
+              },
+              {
+                "项目": "全年季度平均从业人数",
+                "标准": "不超过300人",
+                "已提供": null,
+                "结果": "待补充"
+              },
+              {
+                "项目": "全年季度平均资产总额",
+                "标准": "不超过5000万元",
+                "已提供": null,
+                "结果": "待补充"
+              }
+            ],
+            "依据": [
+              {
+                "id": "eit-small-definition",
+                "文号": "财政部 税务总局公告2023年第12号",
+                "条款": "第五条｜小型微利企业资格门槛",
+                "原文": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html"
+              },
+              {
+                "id": "eit-small-rate",
+                "文号": "财政部 税务总局公告2023年第12号",
+                "条款": "第三条｜小型微利企业所得税优惠",
+                "原文": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html"
+              }
+            ]
+          }
+        },
+        "topK": 3,
+        "candidateMisses": null,
+        "candidates": [],
+        "citations": [
+          {
+            "id": "eit-small-definition",
+            "heading": "第五条｜小型微利企业资格门槛",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html",
+            "from": "2023-01-01",
+            "to": "2027-12-31"
+          },
+          {
+            "id": "eit-small-rate",
+            "heading": "第三条｜小型微利企业所得税优惠",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html",
+            "from": "2023-01-01",
+            "to": "2027-12-31"
+          }
+        ]
+      }
+    ]
+  }
+}
